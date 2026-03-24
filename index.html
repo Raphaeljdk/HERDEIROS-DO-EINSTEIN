@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Herdeiros do Einstein | Desafio Matemático</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Partículas de fundo animadas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            animation: bgPulse 10s ease infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Cores principais */
+        :root {
+            --primary-purple: #667eea;
+            --primary-purple-dark: #5a67d8;
+            --primary-pink: #f093fb;
+            --primary-pink-dark: #e07ef0;
+            --primary-blue: #4299e1;
+            --dark-text: #2d3748;
+            --light-bg: #ffffff;
+            --card-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.25);
+            --card-shadow-hover: 0 30px 45px -12px rgba(0, 0, 0, 0.3);
+            --success: #48bb78;
+            --success-dark: #38a169;
+            --danger: #f56565;
+            --danger-dark: #e53e3e;
+            --warning: #ed8936;
+            --gold: #f6ad55;
+            --glow-purple: 0 0 20px rgba(102, 126, 234, 0.5);
+            --glow-pink: 0 0 20px rgba(240, 147, 251, 0.5);
+        }
+
+        /* Container principal */
+        .app-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            animation: containerFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* ==================== TELA DE LOGIN MELHORADA ==================== */
+        .login-screen {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255,255,255,0.5);
+            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .login-screen:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink), var(--primary-purple));
+            background-size: 200% 200%;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.2;
+            animation: floatShape 8s infinite ease-in-out;
+        }
+
+        .shape-1 { top: 10%; left: 5%; animation-delay: 0s; font-size: 3rem; }
+        .shape-2 { top: 70%; right: 8%; animation-delay: 1s; font-size: 4rem; }
+        .shape-3 { bottom: 15%; left: 15%; animation-delay: 2s; font-size: 3.5rem; }
+        .shape-4 { top: 40%; right: 20%; animation-delay: 3s; font-size: 2.8rem; }
+        .shape-5 { bottom: 30%; right: 35%; animation-delay: 4s; font-size: 2.2rem; }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(10deg) scale(1.1); }
+        }
+
+        .logo-area {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .einstein-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            padding: 15px 30px;
+            border-radius: 80px;
+            margin-bottom: 30px;
+            animation: logoGlow 2s ease-in-out infinite;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 25px rgba(255,255,255,0.8); }
+        }
+
+        .einstein-icon {
+            font-size: 2.5rem;
+            animation: iconSpin 3s ease-in-out infinite;
+        }
+
+        @keyframes iconSpin {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .einstein-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-area h1 {
+            font-size: 3.2rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 30px rgba(255,255,255,0.8); }
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.95);
+            font-style: italic;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+        }
+
+        .benefits-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 14px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeInScale 0.5s ease backwards;
+        }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .benefit-icon {
+            font-size: 1.4rem;
+            animation: iconBounce 2s ease infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .login-form {
+            padding: 45px;
+            background: white;
+            position: relative;
+        }
+
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink), var(--primary-purple));
+            background-size: 200% 100%;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 18px 28px;
+            font-size: 1.1rem;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            color: var(--dark-text);
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .login-input:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+            transform: scale(1.02);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: btnPulse 2s ease infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .login-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            background-position: 100% 50%;
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-info {
+            margin-top: 20px;
+            color: #a0aec0;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .motivational-quote {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #92400e;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+            animation: quotePulse 3s ease infinite;
+        }
+
+        @keyframes quotePulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ==================== TELA DO JOGO ==================== */
+        .game-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+            animation: slideInRight 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .game-left {
+            min-width: 0;
+        }
+
+        .game-right {
+            position: sticky;
+            top: 20px;
+            align-self: start;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .game-screen {
+            display: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .game-header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .user-info:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+        }
+
+        .user-avatar {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+            animation: avatarPulse 2s ease infinite;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(102, 126, 234, 0); }
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .level-info {
+            display: flex;
+            gap: 12px;
+        }
+
+        .level-badge, .rank-badge {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: white;
+            animation: badgeGlow 2s ease infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(102, 126, 234, 0.8); }
+        }
+
+        .rank-badge {
+            background: #f7fafc;
+            color: var(--gold);
+        }
+
+        .rank-badge:hover {
+            transform: scale(1.05);
+            background: #edf2f7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            color: #718096;
+            margin-top: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 35px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink), transparent);
+            animation: slideLine 3s ease infinite;
+        }
+
+        @keyframes slideLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .timer-container {
+            margin-bottom: 20px;
+        }
+
+        .timer-bar-bg {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timer-bar {
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink));
+            height: 100%;
+            width: 100%;
+            border-radius: 20px;
+            transition: width 0.1s linear;
+            position: relative;
+            animation: shimmer 1s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { opacity: 1; }
+            50% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .timer-bar.warning {
+            background: linear-gradient(90deg, var(--danger), #c53030);
+            animation: pulseWarning 0.5s infinite, shimmer 0.5s infinite;
+        }
+
+        @keyframes pulseWarning {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.02); }
+        }
+
+        .timer-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 8px;
+            font-family: monospace;
+            transition: all 0.1s;
+        }
+
+        .timer-text.warning {
+            color: var(--danger);
+            animation: shake 0.2s infinite;
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            animation: badgePulse 2s ease infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .diff-badge.easy { 
+            background: linear-gradient(135deg, #c6f6d5, #9ae6b4); 
+            color: #22543d;
+            box-shadow: 0 0 10px rgba(72, 187, 120, 0.5);
+        }
+        .diff-badge.medium { 
+            background: linear-gradient(135deg, #feebc8, #fbd38d); 
+            color: #7b341e;
+            box-shadow: 0 0 10px rgba(237, 137, 54, 0.5);
+        }
+        .diff-badge.hard { 
+            background: linear-gradient(135deg, #fed7d7, #fc8181); 
+            color: #742a2a;
+            box-shadow: 0 0 10px rgba(245, 101, 101, 0.5);
+        }
+        .diff-badge.expert { 
+            background: linear-gradient(135deg, #fef3c7, #fde68a, #fcd34d); 
+            color: #92400e;
+            animation: expertGlow 1s ease infinite;
+        }
+
+        @keyframes expertGlow {
+            0%, 100% { box-shadow: 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 25px var(--gold); }
+        }
+
+        .equation {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            display: inline-block;
+            padding: 25px 40px;
+            border-radius: 80px;
+            color: var(--dark-text);
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            animation: equationGlow 2s ease infinite;
+        }
+
+        @keyframes equationGlow {
+            0%, 100% { border-color: rgba(102, 126, 234, 0.2); }
+            50% { border-color: rgba(102, 126, 234, 0.6); }
+        }
+
+        .alternatives-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .alternative-btn {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border: 2px solid #e2e8f0;
+            padding: 14px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            color: var(--dark-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alternative-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .alternative-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .alternative-btn:hover {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .alternative-btn.correct-highlight {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            border-color: transparent;
+            color: white;
+            animation: correctFlash 0.5s ease;
+        }
+
+        @keyframes correctFlash {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(72, 187, 120, 0.8); }
+        }
+
+        .alternative-btn.wrong-highlight {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            border-color: transparent;
+            color: white;
+            animation: wrongShake 0.3s ease;
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-size: 1rem;
+            min-height: 55px;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .progress-character-area {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+        }
+
+        .progress-character-area:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .progress-track {
+            position: relative;
+            background: #edf2f7;
+            border-radius: 60px;
+            padding: 25px 20px;
+            overflow: hidden;
+        }
+
+        .track-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink));
+            transform: translateY(-50%);
+            border-radius: 4px;
+            animation: trackPulse 2s ease infinite;
+        }
+
+        @keyframes trackPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .track-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            padding: 0 15px;
+        }
+
+        .step-marker {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background: white;
+            border: 3px solid #cbd5e0;
+            color: #a0aec0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .step-marker.completed {
+            background: linear-gradient(135deg, var(--success), #38a169);
+            border-color: var(--success);
+            color: white;
+            transform: scale(1.1);
+            animation: stepPop 0.4s ease;
+        }
+
+        @keyframes stepPop {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1.1); }
+        }
+
+        .finish-line {
+            background: linear-gradient(135deg, var(--gold), #f6ad55);
+            border-color: var(--gold);
+            color: white;
+        }
+
+        .character {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: left 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            left: 0%;
+        }
+
+        .character-sprite {
+            font-size: 2.5rem;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));
+            animation: characterBounce 0.5s ease infinite;
+        }
+
+        @keyframes characterBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .airplane {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            right: -50px;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 15;
+        }
+
+        .airplane.fly {
+            opacity: 1;
+            animation: flyAway 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes flyAway {
+            0% { 
+                right: -50px; 
+                opacity: 1; 
+                transform: translateY(-50%) rotate(0deg) scale(1);
+            }
+            50% { 
+                right: 50%; 
+                opacity: 1; 
+                transform: translateY(-50%) rotate(10deg) scale(1.2);
+            }
+            100% { 
+                right: 120%; 
+                opacity: 0; 
+                transform: translateY(-50%) rotate(20deg) scale(1.5);
+            }
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--dark-text);
+        }
+
+        .ranking-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+        }
+
+        .ranking-section:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .ranking-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .ranking-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .ranking-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .ranking-list::-webkit-scrollbar-track {
+            background: #edf2f7;
+            border-radius: 10px;
+        }
+
+        .ranking-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            border-radius: 10px;
+        }
+
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            margin-bottom: 8px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .ranking-item:hover {
+            transform: translateX(5px) scale(1.02);
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+        }
+
+        .ranking-position {
+            font-weight: bold;
+            width: 45px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 1.1rem;
+        }
+
+        .ranking-name {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .ranking-score {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .reset-game-btn {
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+            margin-top: 18px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-text);
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reset-game-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .reset-game-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .reset-game-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: modalBackdropIn 0.3s ease;
+        }
+
+        @keyframes modalBackdropIn {
+            from { opacity: 0; backdrop-filter: blur(0); }
+            to { opacity: 1; backdrop-filter: blur(12px); }
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 60px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            padding: 30px;
+            text-align: center;
+            color: white;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .final-score-text {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .final-score {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .final-rank-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .final-message {
+            color: #64748b;
+        }
+
+        .level-up-modal .modal-content {
+            background: linear-gradient(135deg, #fef3c7, #fde68a, #fcd34d);
+        }
+
+        .level-up-header {
+            background: linear-gradient(135deg, var(--gold), #dd6b20);
+        }
+
+        .level-up-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        .confetti-area {
+            position: relative;
+            height: 120px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            animation: confettiFall 1s ease forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(120px) rotate(720deg); opacity: 0; }
+        }
+
+        .level-up-animation {
+            font-size: 4rem;
+            text-align: center;
+            animation: bounce 0.6s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @media (max-width: 900px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+            }
+            .game-right {
+                position: static;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .alternatives-area {
+                grid-template-columns: 1fr;
+            }
+            .logo-area h1 {
+                font-size: 2rem;
+            }
+            .equation {
+                font-size: 1.8rem;
+                padding: 15px 25px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        button, .alternative-btn, .reset-game-btn, .login-btn {
+            cursor: pointer;
+        }
+
+        button:active, .alternative-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Tela de Login -->
+        <div id="loginScreen" class="login-screen">
+            <div class="hero-section">
+                <div class="floating-shapes">
+                    <div class="shape shape-1">+</div>
+                    <div class="shape shape-2">×</div>
+                    <div class="shape shape-3">÷</div>
+                    <div class="shape shape-4">=</div>
+                    <div class="shape shape-5">∫</div>
+                </div>
+                <div class="logo-area">
+                    <div class="einstein-logo">
+                        <span class="einstein-icon">🧠</span>
+                        <span class="einstein-name">SABER QUIZ</span>
+                    </div>
+                    <h1>⚡ HERDEIROS DO EINSTEIN ⚡</h1>
+                    <p class="tagline">"A matemática não mente. Quem mente é quem não a entende."</p>
+                    <p class="subtitle">Desafie sua mente • Aprenda brincando • Torne-se um gênio</p>
+                </div>
+                
+                <div class="benefits-showcase">
+                    <div class="benefit-card">
+                        <span class="benefit-icon">🧮</span>
+                        <span>Raciocínio Lógico</span>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">💼</span>
+                        <span>Carreiras em Tech</span>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">🏦</span>
+                        <span>Gestão Financeira</span>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">🔬</span>
+                        <span>Ciência & Inovação</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-form">
+                <input type="text" id="playerNameInput" class="login-input" placeholder="Digite seu nome" maxlength="20">
+                <button id="loginBtn" class="login-btn">🎮 COMEÇAR JORNADA 🎮</button>
+                <div class="login-info">
+                    ⚡ Sem senha • Escolha seu nome e comece a jornada de aprendizado!
+                </div>
+            </div>
+            
+            <div class="motivational-quote">
+                <p>✨ A matemática é o alfabeto com o qual Deus escreveu o universo. - Galileu Galilei ✨</p>
+            </div>
+        </div>
+
+        <!-- Tela Principal do Jogo -->
+        <div id="gameScreen" class="game-screen">
+            <div class="game-layout">
+                <!-- Coluna Esquerda - Jogo -->
+                <div class="game-left">
+                    <div class="game-header">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">👤</div>
+                            <span class="user-name" id="playerNameDisplay">Jogador</span>
+                        </div>
+                        <div class="level-info">
+                            <span class="level-badge" id="levelBadge">🌱 INICIANTE</span>
+                            <span class="rank-badge" id="rankBadge">🥉 BRONZE</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="scoreValue">0</div>
+                            <div class="stat-label">🏆 PONTOS</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="livesValue">3</div>
+                            <div class="stat-label">❤️ VIDAS</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="streakValue">0</div>
+                            <div class="stat-label">🔥 SEQUÊNCIA</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="questionsAnswered">0</div>
+                            <div class="stat-label">📊 RESPONDIDAS</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="timer-container">
+                            <div class="timer-label">⏱️ TEMPO RESTANTE</div>
+                            <div class="timer-bar-bg">
+                                <div class="timer-bar" id="timerBar"></div>
+                            </div>
+                            <div class="timer-text" id="timerText">15s</div>
+                        </div>
+                        <div class="difficulty-indicator" id="difficultyIndicator">
+                            <span class="diff-badge">🌱 FÁCIL</span>
+                        </div>
+                        <div class="equation" id="equationDisplay">5 + 3 = ?</div>
+                        
+                        <div class="alternatives-area" id="alternativesArea">
+                            <button class="alternative-btn" data-value="0">0</button>
+                            <button class="alternative-btn" data-value="1">1</button>
+                            <button class="alternative-btn" data-value="2">2</button>
+                            <button class="alternative-btn" data-value="3">3</button>
+                        </div>
+                        
+                        <div class="feedback" id="feedbackMsg">💡 Escolha a alternativa correta rapidamente!</div>
+                    </div>
+
+                    <div class="progress-character-area">
+                        <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>📈 PROGRESSO NO NÍVEL</span>
+                            <span class="level-goal" id="levelGoal">3 acertos para avançar</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="track-line"></div>
+                            <div class="track-steps">
+                                <div class="step-marker" id="step1">①</div>
+                                <div class="step-marker" id="step2">②</div>
+                                <div class="step-marker" id="step3">③</div>
+                                <div class="step-marker finish-line" id="finishLine">🏁</div>
+                            </div>
+                            <div class="character" id="gameCharacter">
+                                <div class="character-sprite">🧑‍🎓</div>
+                            </div>
+                            <div class="airplane" id="airplane">✈️</div>
+                        </div>
+                        <div class="progress-text" id="progressText">Acertos: 0/3 para avançar</div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita - Ranking e Dicas -->
+                <div class="game-right">
+                    <div class="ranking-section">
+                        <div class="ranking-title">
+                            🌍 RANKING GLOBAL <span id="rankingDifficultyLabel">(INICIANTE)</span>
+                        </div>
+                        <div id="rankingList" class="ranking-list">
+                            <div style="text-align: center; color: #64748b;">Carregando ranking...</div>
+                        </div>
+                        <button id="resetGameBtn" class="reset-game-btn">🔄 NOVO JOGO</button>
+                    </div>
+                    
+                    <div class="tips-section" style="background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 50px; padding: 25px;">
+                        <div class="tips-title" style="font-weight: bold; color: #92400e; margin-bottom: 12px;">💡 DICA DO DIA</div>
+                        <div class="tips-content" id="dailyTip" style="color: #78350f;">
+                            "A prática leva à perfeição. Continue resolvendo problemas!"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Roadmap -->
+        <div id="roadmapModal" class="modal roadmap-modal">
+            <div class="modal-content roadmap-content">
+                <div class="modal-header roadmap-header">
+                    <h2>📚 ROTEIRO DE APRENDIZADO</h2>
+                </div>
+                <div class="modal-body roadmap-body">
+                    <div class="roadmap-level-icon" id="roadmapIcon" style="font-size: 4rem; margin-bottom: 20px;">🌱</div>
+                    <h3 id="roadmapTitle" style="font-size: 1.8rem; margin-bottom: 20px;">NÍVEL INICIANTE</h3>
+                    <div class="roadmap-description" id="roadmapDescription" style="text-align: left; margin: 20px 0;">
+                        <p><strong>📖 O que você vai aprender:</strong></p>
+                        <ul>
+                            <li>➕ Adição de números até 20</li>
+                            <li>➖ Subtração simples</li>
+                        </ul>
+                    </div>
+                    <button id="closeRoadmapBtn" class="close-roadmap-btn" style="background: linear-gradient(135deg, #667eea, #f093fb); color: white; border: none; padding: 14px 35px; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%;">VAMOS COMEÇAR! 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Feedback Final -->
+        <div id="finalFeedbackModal" class="modal feedback-modal">
+            <div class="modal-content feedback-content">
+                <div class="modal-header feedback-header">
+                    <h2>📊 RELATÓRIO FINAL</h2>
+                </div>
+                <div class="modal-body feedback-body">
+                    <div class="final-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px;">
+                        <div class="stat-circle" style="text-align: center; padding: 15px; background: #f7fafc; border-radius: 24px;">
+                            <div class="circle-value" id="finalTotalQuestions" style="font-size: 2rem; font-weight: bold; color: #667eea;">0</div>
+                            <div class="circle-label">Total Questões</div>
+                        </div>
+                        <div class="stat-circle success" style="text-align: center; padding: 15px; background: #f7fafc; border-radius: 24px;">
+                            <div class="circle-value" id="finalCorrectAnswers" style="font-size: 2rem; font-weight: bold; color: #48bb78;">0</div>
+                            <div class="circle-label">Acertos</div>
+                        </div>
+                        <div class="stat-circle danger" style="text-align: center; padding: 15px; background: #f7fafc; border-radius: 24px;">
+                            <div class="circle-value" id="finalWrongAnswers" style="font-size: 2rem; font-weight: bold; color: #f56565;">0</div>
+                            <div class="circle-label">Erros</div>
+                        </div>
+                        <div class="stat-circle" style="text-align: center; padding: 15px; background: #f7fafc; border-radius: 24px;">
+                            <div class="circle-value" id="finalAccuracy" style="font-size: 2rem; font-weight: bold; color: #667eea;">0%</div>
+                            <div class="circle-label">Aproveitamento</div>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-analysis" style="margin: 20px 0; padding: 20px; background: #f7fafc; border-radius: 24px;">
+                        <h4>🔍 ANÁLISE DE DESEMPENHO</h4>
+                        <div id="analysisText"></div>
+                    </div>
+                    
+                    <div class="study-suggestions" style="margin: 20px 0; padding: 20px; background: #f7fafc; border-radius: 24px;">
+                        <h4>📚 SUGESTÕES DE ESTUDO</h4>
+                        <div id="suggestionsList"></div>
+                    </div>
+                    
+                    <div class="encouragement-message" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 24px; margin: 20px 0;">
+                        <div class="encouragement-icon" style="font-size: 2.5rem;">🌟</div>
+                        <div class="encouragement-text" style="flex: 1; font-weight: 500; color: #92400e;"></div>
+                    </div>
+                    
+                    <button id="closeFeedbackBtn" class="close-feedback-btn" style="background: linear-gradient(135deg, #667eea, #f093fb); color: white; border: none; padding: 14px 30px; border-radius: 60px; font-weight: bold; cursor: pointer; width: 100%;">CONTINUAR APRENDENDO 🎓</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Decolagem -->
+        <div id="levelUpModal" class="modal level-up-modal">
+            <div class="modal-content level-up-content">
+                <div class="modal-header level-up-header">
+                    <h2>✈️ DECOLAGEM! ✈️</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="level-up-text" id="levelUpText">Você avançou para o próximo nível!</p>
+                    <div class="confetti-area" id="confettiArea"></div>
+                    <div class="level-up-animation">✈️ 🚀 ✈️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== JOGO HERDEIROS DO EINSTEIN ====================
+
+        // Estrutura de dados do Ranking
+        let globalRanking = {
+            iniciante: [],
+            intermediario: [],
+            avancado: [],
+            expert: []
+        };
+
+        // Roadmap de aprendizado por nível
+        const ROADMAP = {
+            0: {
+                icon: "🌱",
+                title: "NÍVEL INICIANTE",
+                description: "Fundamentos da Matemática",
+                topics: [
+                    "➕ Adição de números até 20",
+                    "➖ Subtração simples",
+                    "🧠 Desenvolvimento do raciocínio lógico básico",
+                    "📊 Comparação de quantidades"
+                ],
+                benefits: [
+                    "Calcular trocos no dia a dia",
+                    "Contar objetos e quantidades",
+                    "Desenvolver confiança em números",
+                    "Base para operações mais complexas"
+                ]
+            },
+            1: {
+                icon: "⚡",
+                title: "NÍVEL INTERMEDIÁRIO",
+                description: "Operações Combinadas",
+                topics: [
+                    "✖️ Multiplicação até tabuada do 10",
+                    "➗ Divisão exata",
+                    "➕➖ Operações combinadas",
+                    "🧮 Resolução de problemas simples"
+                ],
+                benefits: [
+                    "Cálculos de área e perímetro",
+                    "Planejamento financeiro básico",
+                    "Pensamento estratégico",
+                    "Preparação para álgebra"
+                ]
+            },
+            2: {
+                icon: "🔥",
+                title: "NÍVEL AVANÇADO",
+                description: "Domínio Operacional",
+                topics: [
+                    "✖️ Multiplicação com números maiores",
+                    "➗ Divisão com resto",
+                    "📐 Expressões numéricas",
+                    "🧩 Raciocínio matemático avançado"
+                ],
+                benefits: [
+                    "Resolução de problemas complexos",
+                    "Análise de dados",
+                    "Preparação para provas importantes",
+                    "Pensamento crítico aprimorado"
+                ]
+            },
+            3: {
+                icon: "🧠",
+                title: "NÍVEL EXPERT",
+                description: "Desafios Matemáticos",
+                topics: [
+                    "🔢 Frações e decimais",
+                    "📈 Porcentagem",
+                    "🧮 Equações simples",
+                    "🎯 Raciocínio lógico avançado"
+                ],
+                benefits: [
+                    "Excelência acadêmica",
+                    "Carreiras em STEM",
+                    "Resolução de problemas reais",
+                    "Preparação para olimpíadas"
+                ]
+            }
+        };
+
+        // Níveis do jogo
+        const LEVELS = {
+            0: { name: "🌱 INICIANTE", rank: "🥉 BRONZE", minScore: 0, questionsToAdvance: 3, operations: ["+", "-"], timeBase: 15 },
+            1: { name: "⚡ INTERMEDIÁRIO", rank: "🥈 PRATA", minScore: 50, questionsToAdvance: 3, operations: ["+", "-", "*", "/"], timeBase: 12 },
+            2: { name: "🔥 AVANÇADO", rank: "🥇 OURO", minScore: 150, questionsToAdvance: 3, operations: ["*", "/"], timeBase: 10 },
+            3: { name: "🧠 EXPERT", rank: "💎 DIAMANTE", minScore: 300, questionsToAdvance: 3, operations: ["*", "/", "fracao"], timeBase: 8 }
+        };
+
+        // Estado do Jogador
+        let currentPlayer = {
+            name: "",
+            score: 0,
+            lives: 3,
+            streak: 0,
+            totalAnswered: 0,
+            totalCorrect: 0,
+            totalWrong: 0,
+            currentLevel: 0,
+            correctAnswersInLevel: 0,
+            responseTimes: [],
+            levelStats: {
+                0: { correct: 0, wrong: 0 },
+                1: { correct: 0, wrong: 0 },
+                2: { correct: 0, wrong: 0 },
+                3: { correct: 0, wrong: 0 }
+            }
+        };
+
+        let currentQuestion = { text: "", answer: 0, type: "", alternatives: [] };
+        let timerInterval = null;
+        let timeLeft = 15;
+        let canAnswer = true;
+        let gameActive = true;
+        let questionStartTime = 0;
+        let timerPaused = false;
+        let pausedTimeLeft = 0;
+
+        // Elementos DOM
+        const loginScreen = document.getElementById('loginScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const gameOverModal = document.getElementById('finalFeedbackModal');
+        const levelUpModal = document.getElementById('levelUpModal');
+        const roadmapModal = document.getElementById('roadmapModal');
+        const playerNameInput = document.getElementById('playerNameInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const playerNameDisplay = document.getElementById('playerNameDisplay');
+        const userAvatar = document.getElementById('userAvatar');
+        const scoreValue = document.getElementById('scoreValue');
+        const livesValue = document.getElementById('livesValue');
+        const streakValue = document.getElementById('streakValue');
+        const questionsAnsweredSpan = document.getElementById('questionsAnswered');
+        const equationDisplay = document.getElementById('equationDisplay');
+        const feedbackMsg = document.getElementById('feedbackMsg');
+        const timerBar = document.getElementById('timerBar');
+        const timerText = document.getElementById('timerText');
+        const resetGameBtn = document.getElementById('resetGameBtn');
+        const rankingListDiv = document.getElementById('rankingList');
+        const rankingDifficultyLabel = document.getElementById('rankingDifficultyLabel');
+        const levelBadge = document.getElementById('levelBadge');
+        const rankBadge = document.getElementById('rankBadge');
+        const difficultyIndicator = document.getElementById('difficultyIndicator');
+        const alternativesArea = document.getElementById('alternativesArea');
+        const levelUpText = document.getElementById('levelUpText');
+        const gameCharacter = document.getElementById('gameCharacter');
+        const airplane = document.getElementById('airplane');
+        const stepMarkers = {
+            0: document.getElementById('step1'),
+            1: document.getElementById('step2'),
+            2: document.getElementById('step3'),
+            3: document.getElementById('finishLine')
+        };
+        const closeRoadmapBtn = document.getElementById('closeRoadmapBtn');
+        const closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
+
+        // Dicas diárias
+        const dailyTips = [
+            "🧠 A matemática é como um músculo: quanto mais você pratica, mais forte ela fica!",
+            "📚 Estudos mostram que resolver problemas matemáticos ajuda a prevenir o Alzheimer.",
+            "💡 Errar faz parte do aprendizado. Cada erro é uma oportunidade de crescer!",
+            "🎯 A matemática está em tudo: na música, na arte, na natureza e na tecnologia.",
+            "🌟 Grandes gênios como Einstein também erraram muito antes de acertarem.",
+            "💰 Saber matemática ajuda a economizar dinheiro e fazer melhores investimentos.",
+            "🚀 Cientistas e engenheiros usam matemática todos os dias para criar novas tecnologias.",
+            "🎮 Jogos como este ajudam a desenvolver raciocínio lógico e velocidade de pensamento."
+        ];
+
+        // ==================== FUNÇÕES DE PAUSA DO TIMER ====================
+
+        function pauseTimer() {
+            if (timerInterval && !timerPaused) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerPaused = true;
+                pausedTimeLeft = timeLeft;
+            }
+        }
+
+        function resumeTimer() {
+            if (timerPaused && gameActive && currentPlayer.lives > 0) {
+                timeLeft = pausedTimeLeft;
+                timerPaused = false;
+                
+                timerInterval = setInterval(() => {
+                    if (!gameActive || currentPlayer.lives <= 0 || timerPaused) return;
+                    timeLeft--;
+                    
+                    const levelInfo = LEVELS[currentPlayer.currentLevel];
+                    const percentage = (timeLeft / levelInfo.timeBase) * 100;
+                    timerBar.style.width = `${Math.max(0, percentage)}%`;
+                    timerText.innerText = `${timeLeft}s`;
+                    
+                    if (timeLeft <= 5) {
+                        timerBar.classList.add('warning');
+                        timerText.classList.add('warning');
+                        
+                        if (timeLeft === 5) {
+                            feedbackMsg.innerHTML = "⚠️ URGENTE! TEMPO ESGOTANDO! ⚠️";
+                            feedbackMsg.style.color = "#ed8936";
+                        } else if (timeLeft === 3) {
+                            feedbackMsg.innerHTML = "💀 RÁPIDO! ÚLTIMOS SEGUNDOS! 💀";
+                        } else if (timeLeft === 1) {
+                            feedbackMsg.innerHTML = "⚡⚡⚡ AGORA! ⚡⚡⚡";
+                        }
+                    } else {
+                        timerText.classList.remove('warning');
+                        if (timeLeft > 5) {
+                            feedbackMsg.style.color = "";
+                            feedbackMsg.innerHTML = "🤔 Escolha a alternativa correta rapidamente!";
+                        }
+                    }
+                    
+                    if (timeLeft <= 0) {
+                        stopTimer();
+                        handleTimeout();
+                    }
+                }, 1000);
+            }
+        }
+
+        // ==================== FUNÇÕES DE RANKING ====================
+
+        function loadRanking() {
+            const stored = localStorage.getItem('herdeirosEinsteinRanking');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (parsed.iniciante && parsed.intermediario && parsed.avancado && parsed.expert) {
+                        globalRanking = parsed;
+                    }
+                } catch(e) {}
+            }
+            
+            for (let level in globalRanking) {
+                globalRanking[level].sort((a,b) => b.score - a.score);
+                globalRanking[level] = globalRanking[level].slice(0, 15);
+            }
+        }
+
+        function saveRanking() {
+            localStorage.setItem('herdeirosEinsteinRanking', JSON.stringify(globalRanking));
+        }
+
+        function updatePlayerInRanking() {
+            const levelName = getCurrentLevelName();
+            const rankingList = globalRanking[levelName];
+            const existingIndex = rankingList.findIndex(p => p.name === currentPlayer.name);
+            
+            if (existingIndex !== -1) {
+                if (currentPlayer.score > rankingList[existingIndex].score) {
+                    rankingList[existingIndex].score = currentPlayer.score;
+                }
+            } else {
+                rankingList.push({
+                    name: currentPlayer.name,
+                    score: currentPlayer.score
+                });
+            }
+            
+            rankingList.sort((a,b) => b.score - a.score);
+            globalRanking[levelName] = rankingList.slice(0, 15);
+            saveRanking();
+            renderRanking();
+        }
+
+        function renderRanking() {
+            const levelName = getCurrentLevelName();
+            const ranking = globalRanking[levelName];
+            const levelText = {
+                iniciante: 'INICIANTE',
+                intermediario: 'INTERMEDIÁRIO',
+                avancado: 'AVANÇADO',
+                expert: 'EXPERT'
+            }[levelName];
+            
+            rankingDifficultyLabel.innerText = `(${levelText})`;
+            
+            if (!ranking || ranking.length === 0) {
+                rankingListDiv.innerHTML = '<div style="text-align: center; color: #718096;">🎯 Ninguém no ranking ainda. Seja o primeiro!</div>';
+                return;
+            }
+            
+            rankingListDiv.innerHTML = ranking.map((player, idx) => `
+                <div class="ranking-item">
+                    <span class="ranking-position">${idx + 1}º</span>
+                    <span class="ranking-name">${player.name} ${player.name === currentPlayer.name ? '✨' : ''}</span>
+                    <span class="ranking-score">🏆 ${player.score} pts</span>
+                </div>
+            `).join('');
+        }
+
+        function getCurrentLevelName() {
+            if (currentPlayer.currentLevel === 0) return 'iniciante';
+            if (currentPlayer.currentLevel === 1) return 'intermediario';
+            if (currentPlayer.currentLevel === 2) return 'avancado';
+            return 'expert';
+        }
+
+        // ==================== ROADMAP ====================
+
+        function showRoadmap(level) {
+            const roadmap = ROADMAP[level];
+            document.getElementById('roadmapIcon').innerHTML = roadmap.icon;
+            document.getElementById('roadmapTitle').innerHTML = roadmap.title;
+            
+            const descriptionHTML = `
+                <p><strong>📖 O que você vai aprender:</strong></p>
+                <ul>
+                    ${roadmap.topics.map(topic => `<li>${topic}</li>`).join('')}
+                </ul>
+                <p><strong>🎯 Objetivo:</strong> ${roadmap.description}</p>
+                <p><strong>💪 Benefícios para sua vida:</strong></p>
+                <ul>
+                    ${roadmap.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                </ul>
+            `;
+            
+            document.getElementById('roadmapDescription').innerHTML = descriptionHTML;
+            
+            pauseTimer();
+            roadmapModal.style.display = 'flex';
+        }
+
+        function closeRoadmapAndResume() {
+            roadmapModal.style.display = 'none';
+            resumeTimer();
+        }
+
+        // ==================== FEEDBACK FINAL ====================
+
+        function showFinalFeedback() {
+            const totalQuestions = currentPlayer.totalAnswered;
+            const correctAnswers = currentPlayer.totalCorrect;
+            const wrongAnswers = currentPlayer.totalWrong;
+            const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+            
+            document.getElementById('finalTotalQuestions').innerText = totalQuestions;
+            document.getElementById('finalCorrectAnswers').innerText = correctAnswers;
+            document.getElementById('finalWrongAnswers').innerText = wrongAnswers;
+            document.getElementById('finalAccuracy').innerText = `${accuracy}%`;
+            
+            let analysisText = '';
+            let weakAreas = [];
+            
+            for (let i = 0; i <= currentPlayer.currentLevel; i++) {
+                const levelStats = currentPlayer.levelStats[i];
+                const levelTotal = levelStats.correct + levelStats.wrong;
+                if (levelTotal > 0) {
+                    const levelAccuracy = Math.round((levelStats.correct / levelTotal) * 100);
+                    const levelName = LEVELS[i].name;
+                    if (levelAccuracy < 60) {
+                        weakAreas.push(levelName);
+                    }
+                    analysisText += `<p><strong>${levelName}:</strong> ${levelStats.correct} acertos, ${levelStats.wrong} erros (${levelAccuracy}% de aproveitamento)</p>`;
+                }
+            }
+            
+            if (weakAreas.length > 0) {
+                analysisText += `<p style="color: #ed8936; margin-top: 10px;"><strong>⚠️ Áreas que precisam de mais atenção:</strong> ${weakAreas.join(', ')}</p>`;
+            } else if (accuracy >= 80) {
+                analysisText += `<p style="color: #48bb78; margin-top: 10px;"><strong>🎉 Excelente desempenho! Você está dominando os conceitos!</strong></p>`;
+            } else {
+                analysisText += `<p style="color: #4299e1; margin-top: 10px;"><strong>📚 Continue praticando! Cada erro é um passo para o aprendizado.</strong></p>`;
+            }
+            
+            document.getElementById('analysisText').innerHTML = analysisText;
+            
+            let suggestionsHTML = '';
+            if (currentPlayer.levelStats[0].wrong > 0 && currentPlayer.levelStats[0].wrong > currentPlayer.levelStats[0].correct * 0.5) {
+                suggestionsHTML += `<li>🔢 Revise adição e subtração básica. Pratique com objetos do dia a dia!</li>`;
+            }
+            if (currentPlayer.levelStats[1] && currentPlayer.levelStats[1].wrong > 0) {
+                suggestionsHTML += `<li>✖️ Pratique a tabuada diariamente. Use flashcards ou aplicativos!</li>`;
+            }
+            if (currentPlayer.levelStats[2] && currentPlayer.levelStats[2].wrong > 0) {
+                suggestionsHTML += `<li>🧮 Resolva problemas de multiplicação e divisão no caderno todos os dias.</li>`;
+            }
+            if (currentPlayer.levelStats[3] && currentPlayer.levelStats[3].wrong > 0) {
+                suggestionsHTML += `<li>🔢 Estude frações com exemplos práticos: pizza, dinheiro, receitas!</li>`;
+            }
+            
+            if (suggestionsHTML === '') {
+                suggestionsHTML = `<li>🌟 Continue assim! Seu desempenho está excelente!</li>
+                                   <li>📈 Que tal desafiar amigos para competir no ranking?</li>`;
+            }
+            
+            document.getElementById('suggestionsList').innerHTML = `<ul>${suggestionsHTML}</ul>`;
+            
+            const encouragementMessages = [
+                "✨ A matemática é a porta para um mundo de oportunidades! Continue praticando e você verá resultados incríveis em sua vida!",
+                "🚀 Cada desafio superado te torna mais forte. Grandes mentes começaram exatamente onde você está agora!",
+                "💪 Você já deu um grande passo ao se desafiar. A persistência é o caminho para a excelência!",
+                "🌟 Lembre-se: Thomas Edison falhou mil vezes antes de inventar a lâmpada. Continue tentando!",
+                "📚 A matemática não é sobre ser inteligente, é sobre praticar. E você está praticando! Parabéns!"
+            ];
+            
+            const randomEncouragement = encouragementMessages[Math.floor(Math.random() * encouragementMessages.length)];
+            document.querySelector('.encouragement-text').innerHTML = randomEncouragement;
+            
+            pauseTimer();
+            gameOverModal.style.display = 'flex';
+        }
+
+        function closeFeedbackAndGoToLogin() {
+            gameOverModal.style.display = 'none';
+            loginScreen.style.display = 'block';
+            gameScreen.style.display = 'none';
+        }
+
+        // ==================== GERAÇÃO DE PERGUNTAS ====================
+
+        function generateAlternatives(correctAnswer, questionType) {
+            let alternatives = [correctAnswer];
+            
+            while (alternatives.length < 4) {
+                let distractor;
+                if (questionType === "fracao") {
+                    const variation = (Math.random() * 0.5 + 0.75);
+                    distractor = parseFloat((correctAnswer * variation).toFixed(2));
+                } else if (typeof correctAnswer === 'number' && correctAnswer % 1 === 0) {
+                    const offset = Math.floor(Math.random() * 7) - 3;
+                    distractor = correctAnswer + offset;
+                    if (distractor === correctAnswer) distractor = correctAnswer + 1;
+                    if (distractor < 0) distractor = Math.abs(distractor);
+                } else {
+                    const offset = (Math.random() - 0.5) * 2;
+                    distractor = parseFloat((correctAnswer + offset).toFixed(2));
+                }
+                
+                if (!alternatives.includes(distractor) && distractor > 0) {
+                    alternatives.push(distractor);
+                }
+            }
+            
+            return alternatives.sort(() => Math.random() - 0.5);
+        }
+
+        function generateQuestion() {
+            const level = currentPlayer.currentLevel;
+            const operations = LEVELS[level].operations;
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            
+            let question = { text: "", answer: 0, type: operation };
+            
+            if (operation === "+") {
+                const a = Math.floor(Math.random() * (level === 0 ? 15 : 25)) + 1;
+                const b = Math.floor(Math.random() * (level === 0 ? 15 : 25)) + 1;
+                question.text = `${a} + ${b} = ?`;
+                question.answer = a + b;
+            } 
+            else if (operation === "-") {
+                const a = Math.floor(Math.random() * (level === 0 ? 20 : 35)) + 10;
+                const b = Math.floor(Math.random() * a) + 1;
+                question.text = `${a} - ${b} = ?`;
+                question.answer = a - b;
+            }
+            else if (operation === "*") {
+                const max = level === 1 ? 10 : 15;
+                const a = Math.floor(Math.random() * max) + 2;
+                const b = Math.floor(Math.random() * max) + 2;
+                question.text = `${a} × ${b} = ?`;
+                question.answer = a * b;
+            }
+            else if (operation === "/") {
+                const b = Math.floor(Math.random() * 10) + 2;
+                const multiplier = Math.floor(Math.random() * 10) + 1;
+                const a = b * multiplier;
+                question.text = `${a} ÷ ${b} = ?`;
+                question.answer = a / b;
+            }
+            else if (operation === "fracao") {
+                const numerator = Math.floor(Math.random() * 8) + 1;
+                const denominator = Math.floor(Math.random() * 8) + numerator + 1;
+                const decimalValue = parseFloat((numerator / denominator).toFixed(2));
+                question.text = `${numerator}/${denominator} ≈ ? (decimal)`;
+                question.answer = decimalValue;
+            }
+            
+            question.alternatives = generateAlternatives(question.answer, question.type);
+            return question;
+        }
+
+        function renderAlternatives() {
+            const alternatives = currentQuestion.alternatives;
+            alternativesArea.innerHTML = alternatives.map(alt => `
+                <button class="alternative-btn" data-value="${alt}">${alt}</button>
+            `).join('');
+            
+            document.querySelectorAll('.alternative-btn').forEach(btn => {
+                btn.addEventListener('click', () => handleAlternativeAnswer(parseFloat(btn.dataset.value)));
+            });
+        }
+
+        function handleAlternativeAnswer(selectedValue) {
+            if (!gameActive || currentPlayer.lives <= 0) return;
+            if (!canAnswer) return;
+            
+            canAnswer = false;
+            stopTimer();
+            
+            const responseTime = (Date.now() - questionStartTime) / 1000;
+            currentPlayer.responseTimes.push(responseTime);
+            
+            const isCorrect = Math.abs(selectedValue - currentQuestion.answer) < 0.01;
+            
+            if (isCorrect) {
+                let points = [5, 10, 15, 20][currentPlayer.currentLevel];
+                const speedBonus = Math.max(0, Math.floor((LEVELS[currentPlayer.currentLevel].timeBase - responseTime) * 1.5));
+                const totalPoints = points + speedBonus + Math.floor(currentPlayer.streak / 3) * 2;
+                
+                currentPlayer.score += totalPoints;
+                currentPlayer.streak++;
+                currentPlayer.totalAnswered++;
+                currentPlayer.totalCorrect++;
+                currentPlayer.correctAnswersInLevel++;
+                currentPlayer.levelStats[currentPlayer.currentLevel].correct++;
+                
+                document.querySelectorAll('.alternative-btn').forEach(btn => {
+                    if (Math.abs(parseFloat(btn.dataset.value) - currentQuestion.answer) < 0.01) {
+                        btn.classList.add('correct-highlight');
+                    }
+                    btn.classList.add('disabled-btn');
+                });
+                
+                feedbackMsg.innerHTML = `✅ CORRETO! +${totalPoints} pts ⚡ Velocidade: ${responseTime.toFixed(1)}s 🔥 Streak: ${currentPlayer.streak}`;
+                
+                updateUI();
+                updateCharacterPosition();
+                
+                const levelInfo = LEVELS[currentPlayer.currentLevel];
+                
+                if (currentPlayer.correctAnswersInLevel >= levelInfo.questionsToAdvance) {
+                    setTimeout(() => {
+                        const nextLevel = currentPlayer.currentLevel + 1;
+                        if (nextLevel <= 3 && currentPlayer.score >= LEVELS[nextLevel].minScore) {
+                            levelUp();
+                        } else {
+                            currentPlayer.correctAnswersInLevel = 0;
+                            if (currentPlayer.lives > 0) {
+                                loadNewQuestion();
+                            }
+                        }
+                    }, 1500);
+                } else {
+                    if (currentPlayer.lives > 0) {
+                        loadNewQuestion();
+                    }
+                }
+                
+            } else {
+                currentPlayer.lives--;
+                currentPlayer.streak = 0;
+                currentPlayer.correctAnswersInLevel = 0;
+                currentPlayer.totalWrong++;
+                currentPlayer.levelStats[currentPlayer.currentLevel].wrong++;
+                
+                document.querySelectorAll('.alternative-btn').forEach(btn => {
+                    if (Math.abs(parseFloat(btn.dataset.value) - selectedValue) < 0.01) {
+                        btn.classList.add('wrong-highlight');
+                    }
+                    if (Math.abs(parseFloat(btn.dataset.value) - currentQuestion.answer) < 0.01) {
+                        btn.classList.add('correct-highlight');
+                    }
+                    btn.classList.add('disabled-btn');
+                });
+                
+                const correctAnswer = currentQuestion.answer.toFixed(2);
+                feedbackMsg.innerHTML = `❌ ERROU! Resposta correta: ${correctAnswer}. -1 vida.`;
+                updateUI();
+                updateCharacterPosition();
+                
+                if (currentPlayer.lives <= 0) {
+                    gameOver();
+                } else {
+                    setTimeout(() => loadNewQuestion(), 1500);
+                }
+            }
+            
+            updatePlayerInRanking();
+        }
+
+        function levelUp() {
+            currentPlayer.currentLevel++;
+            currentPlayer.correctAnswersInLevel = 0;
+            updateLevelUI();
+            
+            gameCharacter.style.left = '0%';
+            
+            if (currentPlayer.currentLevel <= 3) {
+                showRoadmap(currentPlayer.currentLevel);
+            }
+            
+            if (currentPlayer.lives > 0) {
+                loadNewQuestion();
+            }
+        }
+
+        // ==================== TIMER ====================
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerPaused = false;
+        }
+
+        function startTimer() {
+            stopTimer();
+            timerPaused = false;
+            
+            const levelInfo = LEVELS[currentPlayer.currentLevel];
+            timeLeft = levelInfo.timeBase;
+            
+            timerBar.style.width = '100%';
+            timerBar.classList.remove('warning');
+            timerText.classList.remove('warning');
+            timerText.innerText = `${timeLeft}s`;
+            
+            timerInterval = setInterval(() => {
+                if (!gameActive || currentPlayer.lives <= 0 || timerPaused) return;
+                timeLeft--;
+                
+                const percentage = (timeLeft / levelInfo.timeBase) * 100;
+                timerBar.style.width = `${Math.max(0, percentage)}%`;
+                timerText.innerText = `${timeLeft}s`;
+                
+                if (timeLeft <= 5) {
+                    timerBar.classList.add('warning');
+                    timerText.classList.add('warning');
+                    
+                    if (timeLeft === 5) {
+                        feedbackMsg.innerHTML = "⚠️ URGENTE! TEMPO ESGOTANDO! ⚠️";
+                        feedbackMsg.style.color = "#ed8936";
+                    } else if (timeLeft === 3) {
+                        feedbackMsg.innerHTML = "💀 RÁPIDO! ÚLTIMOS SEGUNDOS! 💀";
+                    } else if (timeLeft === 1) {
+                        feedbackMsg.innerHTML = "⚡⚡⚡ AGORA! ⚡⚡⚡";
+                    }
+                } else {
+                    timerText.classList.remove('warning');
+                    if (timeLeft > 5) {
+                        feedbackMsg.style.color = "";
+                        feedbackMsg.innerHTML = "🤔 Escolha a alternativa correta rapidamente!";
+                    }
+                }
+                
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            if (!gameActive || currentPlayer.lives <= 0) return;
+            if (!canAnswer) return;
+            
+            canAnswer = false;
+            
+            document.querySelectorAll('.alternative-btn').forEach(btn => {
+                if (Math.abs(parseFloat(btn.dataset.value) - currentQuestion.answer) < 0.01) {
+                    btn.classList.add('correct-highlight');
+                }
+                btn.classList.add('disabled-btn');
+            });
+            
+            currentPlayer.lives--;
+            currentPlayer.streak = 0;
+            currentPlayer.correctAnswersInLevel = 0;
+            currentPlayer.totalWrong++;
+            currentPlayer.levelStats[currentPlayer.currentLevel].wrong++;
+            updateUI();
+            updateCharacterPosition();
+            
+            feedbackMsg.innerHTML = `⏰ TEMPO ESGOTADO! Resposta: ${currentQuestion.answer.toFixed(2)}. -1 vida.`;
+            feedbackMsg.style.color = "#f56565";
+            
+            if (currentPlayer.lives <= 0) {
+                gameOver();
+            } else {
+                setTimeout(() => loadNewQuestion(), 1500);
+            }
+        }
+
+        // ==================== PROGRESSÃO DO BONECO ====================
+
+        function updateCharacterPosition() {
+            const levelInfo = LEVELS[currentPlayer.currentLevel];
+            const percentage = Math.min(100, (currentPlayer.correctAnswersInLevel / levelInfo.questionsToAdvance) * 100);
+            gameCharacter.style.left = `${percentage}%`;
+            
+            for (let i = 0; i <= 2; i++) {
+                if (stepMarkers[i]) {
+                    if (currentPlayer.correctAnswersInLevel > i) {
+                        stepMarkers[i].classList.add('completed');
+                    } else {
+                        stepMarkers[i].classList.remove('completed');
+                    }
+                }
+            }
+            
+            document.getElementById('progressText').innerHTML = `Acertos: ${currentPlayer.correctAnswersInLevel}/${levelInfo.questionsToAdvance} para avançar`;
+            
+            if (currentPlayer.correctAnswersInLevel >= levelInfo.questionsToAdvance) {
+                triggerTakeoff();
+            }
+        }
+
+        function triggerTakeoff() {
+            airplane.classList.add('fly');
+            createConfetti();
+            
+            levelUpText.innerText = `🎉 Parabéns! Você completou o nível ${LEVELS[currentPlayer.currentLevel].name}! 🎉`;
+            levelUpModal.style.display = 'flex';
+            
+            setTimeout(() => {
+                levelUpModal.style.display = 'none';
+            }, 2000);
+            
+            setTimeout(() => {
+                airplane.classList.remove('fly');
+            }, 1500);
+        }
+
+        function createConfetti() {
+            const confettiArea = document.getElementById('confettiArea');
+            confettiArea.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 50%)`;
+                confettiArea.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1000);
+            }
+        }
+
+        // ==================== LÓGICA DO JOGO ====================
+
+        function gameOver() {
+            gameActive = false;
+            canAnswer = false;
+            stopTimer();
+            
+            updatePlayerInRanking();
+            showFinalFeedback();
+        }
+
+        function loadNewQuestion() {
+            if (currentPlayer.lives <= 0) return;
+            
+            currentQuestion = generateQuestion();
+            equationDisplay.innerText = currentQuestion.text;
+            renderAlternatives();
+            canAnswer = true;
+            gameActive = true;
+            questionStartTime = Date.now();
+            startTimer();
+            feedbackMsg.style.color = "";
+            timerText.style.animation = "";
+        }
+
+        function updateUI() {
+            scoreValue.innerText = currentPlayer.score;
+            livesValue.innerText = currentPlayer.lives;
+            streakValue.innerText = currentPlayer.streak;
+            questionsAnsweredSpan.innerText = currentPlayer.totalAnswered;
+            
+            if (currentPlayer.lives <= 0) {
+                livesValue.style.color = "#f56565";
+            } else {
+                livesValue.style.color = "#667eea";
+            }
+        }
+
+        function updateLevelUI() {
+            const levelInfo = LEVELS[currentPlayer.currentLevel];
+            levelBadge.innerText = levelInfo.name;
+            rankBadge.innerText = levelInfo.rank;
+            
+            let diffClass = '';
+            let diffText = '';
+            if (currentPlayer.currentLevel === 0) {
+                diffClass = 'easy';
+                diffText = '🌱 FÁCIL';
+            } else if (currentPlayer.currentLevel === 1) {
+                diffClass = 'medium';
+                diffText = '⚡ INTERMEDIÁRIO';
+            } else if (currentPlayer.currentLevel === 2) {
+                diffClass = 'hard';
+                diffText = '🔥 AVANÇADO';
+            } else {
+                diffClass = 'expert';
+                diffText = '🧠 EXPERT';
+            }
+            
+            difficultyIndicator.innerHTML = `<span class="diff-badge ${diffClass}">${diffText}</span>`;
+            document.getElementById('levelGoal').innerHTML = `${LEVELS[currentPlayer.currentLevel].questionsToAdvance} acertos para avançar`;
+            document.getElementById('progressText').innerHTML = `Acertos: 0/${LEVELS[currentPlayer.currentLevel].questionsToAdvance} para avançar`;
+        }
+
+        function resetGame() {
+            stopTimer();
+            timerPaused = false;
+            currentPlayer.score = 0;
+            currentPlayer.lives = 3;
+            currentPlayer.streak = 0;
+            currentPlayer.totalAnswered = 0;
+            currentPlayer.totalCorrect = 0;
+            currentPlayer.totalWrong = 0;
+            currentPlayer.currentLevel = 0;
+            currentPlayer.correctAnswersInLevel = 0;
+            currentPlayer.responseTimes = [];
+            currentPlayer.levelStats = {
+                0: { correct: 0, wrong: 0 },
+                1: { correct: 0, wrong: 0 },
+                2: { correct: 0, wrong: 0 },
+                3: { correct: 0, wrong: 0 }
+            };
+            gameActive = true;
+            canAnswer = true;
+            
+            updateLevelUI();
+            updateUI();
+            gameCharacter.style.left = '0%';
+            loadNewQuestion();
+            feedbackMsg.innerHTML = "✨ Novo jogo iniciado! Escolha a alternativa correta! ✨";
+            updatePlayerInRanking();
+        }
+
+        function initGame(playerName) {
+            currentPlayer.name = playerName;
+            resetGame();
+            
+            playerNameDisplay.innerText = playerName;
+            userAvatar.innerText = playerName.charAt(0).toUpperCase();
+            
+            const randomTip = dailyTips[Math.floor(Math.random() * dailyTips.length)];
+            document.getElementById('dailyTip').innerHTML = randomTip;
+            
+            showRoadmap(0);
+            
+            loginScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+        }
+
+        // ==================== EVENT LISTENERS ====================
+
+        loginBtn.addEventListener('click', () => {
+            let name = playerNameInput.value.trim();
+            if (name === "") name = "Aventureiro";
+            if (name.length > 20) name = name.substring(0, 20);
+            initGame(name);
+        });
+
+        playerNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+
+        resetGameBtn.addEventListener('click', resetGame);
+
+        closeRoadmapBtn.addEventListener('click', () => {
+            closeRoadmapAndResume();
+        });
+
+        closeFeedbackBtn.addEventListener('click', () => {
+            closeFeedbackAndGoToLogin();
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === roadmapModal) {
+                closeRoadmapAndResume();
+            }
+            if (e.target === gameOverModal) {
+                closeFeedbackAndGoToLogin();
+            }
+            if (e.target === levelUpModal) {
+                levelUpModal.style.display = 'none';
+            }
+        });
+
+        // ==================== INICIALIZAÇÃO ====================
+        loadRanking();
+        renderRanking();
+    </script>
+</body>
+</html>
