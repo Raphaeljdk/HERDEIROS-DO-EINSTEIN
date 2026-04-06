@@ -1,232 +1,187 @@
-# 🧠 HERDEIROS DO EINSTEIN - Jogo Matemático
+# 🧠 Herdeiros do Einstein
 
-## 📖 Sobre o Jogo
+Uma plataforma educacional interativa baseada em gamificação para aprendizado de matemática, construída 100% em **HTML + CSS + JavaScript (frontend puro)**.
 
-"Herdeiros do Einstein" é um jogo matemático interativo desenvolvido para tornar o aprendizado de matemática divertido, desafiador e motivador. Com sistema de progressão por níveis, ranking global e feedback personalizado, o jogo incentiva a prática constante e o desenvolvimento do raciocínio lógico.
-
----
-
-## 🎯 Objetivo
-
-Proporcionar aprendizado matemático de forma lúdica, desenvolvendo agilidade mental, raciocínio lógico e criando um ambiente competitivo saudável através de gamificação.
+> Inspirado em apps como Duolingo e Kahoot, com foco em experiência, retenção e progressão inteligente do usuário.
 
 ---
 
-## 👥 Público-Alvo
+## 🚀 Visão do Projeto
 
-- Estudantes do ensino fundamental (8-14 anos)
-- Jovens e adultos que desejam praticar cálculo mental
-- Pessoas com dificuldade em matemática
-- Educadores em busca de ferramentas pedagógicas
+O **Herdeiros do Einstein** é um mini SaaS educacional que transforma exercícios matemáticos em uma experiência envolvente, com:
 
----
+* Sistema de níveis
+* Progressão por trilha
+* Feedback instantâneo
+* Ranking global
+* Power-ups estratégicos
 
-## 🔢 Operações Matemáticas por Nível
+Tudo isso **sem backend real**, utilizando:
 
-| Nível | Operações | Descrição |
-|-------|-----------|-----------|
-| 🌱 **INICIANTE** | Adição (+), Subtração (-) | Números até 20 |
-| ⚡ **INTERMEDIÁRIO** | +, -, ×, ÷ | Números até 25 |
-| 🔥 **AVANÇADO** | Multiplicação (×), Divisão (÷) | Números até 15 |
-| 🧠 **EXPERT** | ×, ÷, Frações decimais | Desafios avançados |
+* `localStorage`
+* Simulação de API (`fetch`)
+* Arquitetura modular em JS
 
 ---
 
-## ⏱️ Sistema de Tempo Dinâmico
+## 🎮 Funcionalidades
 
-| Nível | Tempo | Efeito Visual |
-|-------|-------|---------------|
-| INICIANTE | 15s | Barra gradiente |
-| INTERMEDIÁRIO | 12s | Barra vermelha nos últimos 5s |
-| AVANÇADO | 10s | Texto tremendo |
-| EXPERT | 8s | Mensagens de alerta |
+### 🧩 Core Gameplay
 
----
+* Geração dinâmica de questões (adição, subtração, multiplicação, divisão)
+* Sistema de tempo por pergunta
+* Feedback visual e sonoro
+* Sistema de vidas ❤️
 
-## 🎮 Regras do Jogo
+### 📈 Progressão
 
-| Regra | Descrição |
-|-------|-----------|
-| ❤️ **Vidas** | 3 vidas iniciais (não recuperáveis) |
-| ✅ **Acertos** | Ganha pontos + bônus de velocidade + bônus de sequência |
-| ❌ **Erros** | Perde 1 vida e zera sequência |
-| ⏰ **Tempo Esgotado** | Perde 1 vida e zera sequência |
-| 📈 **Progressão** | 3 acertos para avançar de nível |
-| 🏆 **Ranking** | Pontuação salva por nível no navegador |
+* Sistema de níveis com dificuldade crescente
+* Trilha visual de evolução
+* Meta de acertos por fase
+* Desbloqueio de novos desafios
 
----
+### ⚡ Power-ups
 
-## 📊 Sistema de Pontuação
+* 🧊 +Tempo (adiciona segundos)
+* 🪄 50/50 (remove alternativas erradas)
 
-| Fator | Iniciante | Intermediário | Avançado | Expert |
-|-------|-----------|---------------|----------|--------|
-| Acerto Base | 5 pts | 10 pts | 15 pts | 20 pts |
-| Bônus Velocidade | até +7 | até +6 | até +5 | até +4 |
-| Bônus Sequência | +2 a cada 3 acertos | +2 a cada 3 | +2 a cada 3 | +2 a cada 3 |
+### 🏆 Ranking
 
----
+* Ranking local por nível
+* Persistência via `localStorage`
+* Atualização em tempo real
 
-## 🧑‍🎓 Sistema de Progressão Visual
+### 💾 Persistência
 
-- **Boneco** 🧑‍🎓 anda a cada acerto
-- **Marcadores** ①, ②, ③ mudam de cor ao completar
-- **Avião** ✈️ decola ao finalizar o nível
-- **Confetes** 🎉 celebram a conquista
+* Salvamento automático do progresso
+* Recuperação de sessão
+* Nome do jogador persistente
 
----
+### 🔊 Experiência (UX)
 
-## 🏆 Ranking Global
+* Sons de acerto/erro
+* Vibração (mobile)
+* Confete ao subir de nível 🎉
+* Animações fluidas
 
-| Funcionalidade | Descrição |
-|----------------|-----------|
-| Separação | Ranking independente por nível |
-| Persistência | Salvo no localStorage do navegador |
-| Exibição | Top 15 jogadores |
-| Destaque | Jogador atual aparece com ícone ✨ |
+### 🔥 Sistema Diário
+
+* Streak de dias consecutivos
+* Incentivo de consistência
 
 ---
 
-## 📚 Roadmap Educativo (Pop-up)
+## 🧠 Arquitetura
 
-Antes de cada nível, um pop-up exibe:
+O projeto segue um padrão modular:
 
-- 📖 **O que será aprendido** no nível
-- 🎯 **Objetivo** do aprendizado
-- 💪 **Benefícios práticos** para a vida
-
----
-
-## 📝 Feedback Final
-
-Ao final do jogo, o jogador recebe:
-
-| Item | Descrição |
-|------|-----------|
-| 📊 Total | Questões respondidas |
-| ✅ Acertos | Quantidade e percentual |
-| ❌ Erros | Quantidade por nível |
-| 🔍 Análise | Identificação de áreas com dificuldade |
-| 📚 Sugestões | Recomendações personalizadas de estudo |
-| 💪 Encorajamento | Mensagem motivacional personalizada |
-
----
-
-## 💡 Dicas do Dia
-
-Frases motivacionais diárias, como:
-- "A matemática é como um músculo: quanto mais você pratica, mais forte ela fica!"
-- "Errar faz parte do aprendizado. Cada erro é uma oportunidade de crescer!"
-- "A matemática está em tudo: na música, na arte, na natureza e na tecnologia."
-
----
-
-## 🎨 Elementos Visuais
-
-| Elemento | Efeito |
-|----------|--------|
-| Fundo | Gradiente animado roxo/rosa com partículas |
-| Cards | Sombra profunda, hover com elevação |
-| Timer | Barra gradiente, pulsa em vermelho, shake |
-| Alternativas | Hover com ripple, flash verde, shake no erro |
-| Modais | Backdrop blur, entrada animada |
+```
+UI (Renderização)
+│
+├── GameRunner (Lógica principal)
+├── ChronosSys (Timer)
+├── DatabaseMemory (Ranking local)
+├── SaveSystem (Persistência)
+├── GlobalAPI (Simulação de backend)
+└── State (Estado global)
+```
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-| Tecnologia | Aplicação |
-|------------|-----------|
-| HTML5 | Estrutura semântica |
-| CSS3 | Animações, gradientes, responsividade |
-| JavaScript (Vanilla) | Lógica do jogo, timer, ranking |
-| LocalStorage | Persistência do ranking |
+* HTML5
+* CSS3 (design system próprio)
+* JavaScript Vanilla (ES6+)
+* LocalStorage (persistência)
+* Fetch API (simulação SaaS)
+* Web Audio API (efeitos sonoros)
 
 ---
 
-## ✨ Diferenciais do Jogo
+## 📦 Como rodar o projeto
 
-- ⏱️ **Timer com efeitos de urgência** que aumenta a adrenalina
-- 🧑‍🎓 **Progressão visual** com boneco animado
-- 📚 **Roadmap educativo** mostrando o que será aprendido
-- 📝 **Feedback personalizado** com sugestões de estudo
-- 🏆 **Ranking global** por nível para competição saudável
-- 🎯 **4 alternativas** por pergunta (não apenas certo/errado)
-- 💡 **Dicas diárias motivacionais**
-- ✈️ **Decolagem do avião** como recompensa visual
-- ⏸️ **Pausa automática** do timer em popups educativos
+1. Baixe o arquivo `.html`
+2. Abra no navegador:
 
----
+```bash
+duplo clique no arquivo
+```
 
-## 🚀 Como Executar
+ou
 
-1. Baixe todos os arquivos mantendo a estrutura de pastas:
-herdeiros-einstein/
-├── index.html
-├── css/
-│ └── style.css
-└── js/
-└── game.js
+```bash
+arraste para o navegador
+```
 
-text
-
-2. Abra o arquivo `index.html` em qualquer navegador moderno
-
-3. Digite seu nome e comece a jornada!
+> Não precisa instalar nada. Zero dependências.
 
 ---
 
-## 📁 Estrutura do Projeto
-herdeiros-einstein/
-├── index.html # Estrutura principal
-├── css/
-│ └── style.css # Estilos e animações
-├── js/
-│ └── game.js # Lógica completa do jogo
-└── README.md # Documentação
+## 🌐 Simulação de API
 
-text
+O projeto utiliza:
 
----
+```js
+https://jsonplaceholder.typicode.com/posts
+```
 
-## 🎯 Benefícios da Matemática Destacados
-
-| Benefício | Aplicação Prática |
-|-----------|-------------------|
-| 🧮 Raciocínio Lógico | Resolução de problemas do dia a dia |
-| 💼 Carreiras em Tech | Programação, engenharia, análise de dados |
-| 🏦 Gestão Financeira | Controle de orçamento, investimentos |
-| 🔬 Ciência & Inovação | Pesquisa, tecnologia, desenvolvimento |
+Para simular envio de dados como se fosse um backend real.
 
 ---
 
-## 📈 Métricas Acompanhadas
+## 💡 Diferenciais Técnicos
 
-- Total de questões respondidas
-- Acertos e erros por nível
-- Tempo médio de resposta
-- Sequência máxima de acertos
-- Evolução de pontuação
-- Áreas de dificuldade identificadas
+* Arquitetura organizada mesmo sendo frontend puro
+* Simulação de SaaS sem backend
+* UX comparável a apps reais
+* Código escalável para migração futura (React / API real)
 
 ---
 
-## 🎓 Créditos
+## 🚧 Possíveis Evoluções
 
-Desenvolvido como projeto educacional para facilitar o aprendizado de matemática através da gamificação.
-
-> "A matemática não mente. Quem mente é quem não a entende."
-
----
-
-## 📝 Licença
-
-Projeto educacional de código aberto. Sinta-se à vontade para usar, modificar e compartilhar!
+* 🔐 Login real (Firebase Auth)
+* ☁️ Banco real (Firestore / Supabase)
+* 👨‍🏫 Dashboard de professores
+* 👥 Multiplayer em tempo real
+* 🤖 IA gerando exercícios personalizados
+* 📱 Transformar em PWA / App mobile
 
 ---
 
-**Divirta-se e que a força da matemática esteja com você! 🧠⚡**
-## AUTORES 
-RAPHAEL FREITAS DOS SANTOS 
-ARTHUR BARROS NUNES DA SILVA
-KAYQUE ROBERTO CAETANO LIMA 
-ARTHUR MAIA 
+## 📊 Possível Uso Comercial
+
+Esse projeto pode ser evoluído para:
+
+* Plataforma educacional (B2C)
+* Ferramenta para escolas (B2B)
+* Produto SaaS com assinatura
+* Aplicativo mobile educacional
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Raphael Freitas**
+
+---
+
+## 📄 Licença
+
+Uso livre para estudo e evolução.
+
+---
+
+## ⭐ Considerações Finais
+
+Esse projeto demonstra:
+
+* Capacidade de construção de produto
+* Pensamento de UX/UI
+* Lógica de sistemas complexos
+* Organização de código
+
+> Não é apenas um "jogo" — é uma base de produto digital.
+
+---
